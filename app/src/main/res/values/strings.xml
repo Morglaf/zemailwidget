@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZEmail Widget</string>
+    <string name="widget_name">ZEmail</string>
+    <string name="widget_description">Liste et triage IMAP d\'un dossier</string>
+    <string name="refresh">Actualiser</string>
+    <string name="empty_list">Aucun mail</string>
+    <string name="not_configured">Configurer le widget</string>
+    <string name="loading">Chargement…</string>
+    <string name="action_move">→</string>
+    <string name="action_archive">⬇</string>
+    <string name="action_delete">✕</string>
+    <string name="error_generic">Erreur IMAP</string>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".ZEmailWidgetApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ZEmailWidget"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".ui.config.WidgetConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ZEmailWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.preview.EmailPreviewActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:finishOnTaskLaunch="false"
+            android:noHistory="true"
+            android:theme="@style/Theme.ZEmailWidget.PreviewDialog"
+            android:taskAffinity="" />
+
+        <receiver
+            android:name=".widget.EmailWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+                <action android:name="android.appwidget.action.APPWIDGET_ENABLED" />
+                <action android:name="android.appwidget.action.APPWIDGET_DISABLED" />
+                <action android:name="com.zemailwidget.action.REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/email_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.EmailActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.zemailwidget.action.ITEM_CLICK" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".widget.EmailRemoteViewsService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+    </application>
+</manifest>
