@@ -23,3 +23,5 @@ _stage_*/
 build.ps1
 deploy.ps1
 release.ps1
+.cursorindexingignore
+.specstory/
