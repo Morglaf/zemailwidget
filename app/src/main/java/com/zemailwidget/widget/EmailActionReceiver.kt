@@ -8,7 +8,7 @@ import com.zemailwidget.data.EmailCache
 import com.zemailwidget.data.MailAction
 import com.zemailwidget.data.SecureStore
 import com.zemailwidget.imap.ImapClient
-import com.zemailwidget.sync.ImapSyncWorker
+import com.zemailwidget.sync.ImapSync
 import com.zemailwidget.ui.preview.EmailPreviewActivity
 import kotlin.concurrent.thread
 
@@ -127,7 +127,7 @@ class EmailActionReceiver : BroadcastReceiver() {
                     EmailWidgetProvider.refreshRows(context, appWidgetId)
                 }
                 // Met à jour le cache en silence, sans toucher l'UI.
-                ImapSyncWorker.enqueue(context, appWidgetId, silent = true)
+                ImapSync.run(context, appWidgetId, silent = true)
                 true
             } catch (error: Exception) {
                 val message = error.message?.take(120) ?: "Action IMAP échouée"
