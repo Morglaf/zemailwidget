@@ -114,10 +114,10 @@ class EmailPreviewActivity : ComponentActivity() {
         if (pendingListNotify && appWidgetIdForNotify >= 0) {
             val id = appWidgetIdForNotify
             pendingListNotify = false
-            // Après retour au launcher (même page), un seul reload liste.
+            // Après retour au launcher (même page), une seule mise à jour partielle des lignes.
             Handler(Looper.getMainLooper()).postDelayed({
-                EmailWidgetProvider.notifyListChanged(applicationContext, id)
-            }, 200L)
+                EmailWidgetProvider.refreshRows(applicationContext, id)
+            }, 150L)
         }
     }
 }

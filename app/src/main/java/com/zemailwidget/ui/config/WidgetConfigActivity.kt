@@ -88,7 +88,6 @@ class WidgetConfigActivity : ComponentActivity() {
                     onSave = { config ->
                         store.save(appWidgetId, config.copy(configured = true))
                         EmailWidgetProvider.refreshWidget(this, appWidgetId)
-                        EmailWidgetProvider.notifyListChanged(this, appWidgetId)
 
                         val result = Intent().putExtra(
                             AppWidgetManager.EXTRA_APPWIDGET_ID,
@@ -397,7 +396,8 @@ private fun ConfigScreen(
                         cleanedSources.isEmpty() -> error = "Au moins un dossier source"
                         destinationFolder.isBlank() -> error = "Dossier MOVE requis"
                         archiveFolder.isBlank() -> error = "Dossier ARCHIVE requis"
-                        parsedLines == null || parsedLines !in 1..50 -> error = "Mails affichés: 1 à 50"
+                        parsedLines == null || parsedLines !in 1..EmailWidgetProvider.MAX_ROWS ->
+                            error = "Mails affichés: 1 à ${EmailWidgetProvider.MAX_ROWS}"
                         parsedSubjectLines == null || parsedSubjectLines !in 1..6 ->
                             error = "Lignes titre: 1 à 6"
                         parsedTextSize == null || parsedTextSize !in 10..20 ->

@@ -22,18 +22,9 @@ class EmailActionReceiver : BroadcastReceiver() {
         val folder = intent.getStringExtra(EXTRA_FOLDER).orEmpty()
         if (appWidgetId < 0 || uid < 0L || folder.isBlank()) return
 
-        val actionSlot = when {
-            intent.hasExtra(EmailRemoteViewsFactory.EXTRA_ACTION_SLOT) ->
-                intent.getIntExtra(
-                    EmailRemoteViewsFactory.EXTRA_ACTION_SLOT,
-                    EmailRemoteViewsFactory.ACTION_SLOT_PRIMARY
-                )
-            intent.getBooleanExtra(EmailRemoteViewsFactory.EXTRA_IS_SECONDARY, false) ->
-                EmailRemoteViewsFactory.ACTION_SLOT_SECONDARY
-            else -> EmailRemoteViewsFactory.ACTION_SLOT_PRIMARY
-        }
+        val actionSlot = intent.getIntExtra(EXTRA_ACTION_SLOT, ACTION_SLOT_PRIMARY)
 
-        if (actionSlot == EmailRemoteViewsFactory.ACTION_SLOT_PREVIEW) {
+        if (actionSlot == ACTION_SLOT_PREVIEW) {
             val previewIntent = Intent(context, EmailPreviewActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
@@ -71,8 +62,8 @@ class EmailActionReceiver : BroadcastReceiver() {
         }
 
         val mailAction = when (actionSlot) {
-            EmailRemoteViewsFactory.ACTION_SLOT_SECONDARY -> config.secondaryAction
-            EmailRemoteViewsFactory.ACTION_SLOT_TERTIARY -> config.tertiaryAction
+            ACTION_SLOT_SECONDARY -> config.secondaryAction
+            ACTION_SLOT_TERTIARY -> config.tertiaryAction
             else -> config.primaryAction
         }
         if (mailAction == MailAction.NONE) return
@@ -91,8 +82,14 @@ class EmailActionReceiver : BroadcastReceiver() {
         const val EXTRA_UID = "uid"
         const val EXTRA_FOLDER = "folder"
 
+        const val EXTRA_ACTION_SLOT = "actionSlot"
+        const val ACTION_SLOT_PREVIEW = -1
+        const val ACTION_SLOT_PRIMARY = 0
+        const val ACTION_SLOT_SECONDARY = 1
+        const val ACTION_SLOT_TERTIARY = 2
+
         /**
-         * @param notifyUi si false (aperçu), le caller notifie la liste après fermeture
+         * @param notifyUi si false (aperçu), le caller notifie les lignes après fermeture
          * pour éviter le reset de page launcher pendant le dismiss.
          * @return true si l'action IMAP a réussi
          */
@@ -126,8 +123,8 @@ class EmailActionReceiver : BroadcastReceiver() {
                 cache.setError(appWidgetId, null)
                 cache.setLoading(appWidgetId, false)
                 if (notifyUi) {
-                    // Liste seule — pas de rebuild chrome (évite le flash).
-                    EmailWidgetProvider.notifyListChanged(context, appWidgetId)
+                    // Mise à jour partielle des lignes : la ligne disparaît, le reste ne bouge pas.
+                    EmailWidgetProvider.refreshRows(context, appWidgetId)
                 }
                 // Met à jour le cache en silence, sans toucher l'UI.
                 ImapSyncWorker.enqueue(context, appWidgetId, silent = true)

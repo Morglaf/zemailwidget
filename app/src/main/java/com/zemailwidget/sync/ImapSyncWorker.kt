@@ -54,8 +54,8 @@ class ImapSyncWorker(
             if (silent) {
                 // Cache only — zéro redraw (l'UI a déjà été mise à jour de façon optimiste).
             } else {
-                // Refresh manuel : une seule invalidation de liste.
-                EmailWidgetProvider.notifyListChanged(applicationContext, appWidgetId)
+                // Refresh manuel : mise à jour des lignes sans rebuild chrome.
+                EmailWidgetProvider.refreshRows(applicationContext, appWidgetId)
             }
             Result.success()
         } catch (error: Exception) {
